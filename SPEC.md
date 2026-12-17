@@ -74,7 +74,7 @@ All fonts are self-hosted `.woff2` in `public/fonts/`, with `font-display: swap`
 
 | Role | Font | Source |
 |---|---|---|
-| Hero title and h1 on the home page | Architects Daughter (single weight, OFL) | Google Fonts open-source files, fetched once |
+| Every h1 (page titles and the hero title) | Architects Daughter (single weight, OFL) | Google Fonts open-source files, fetched once |
 | Body | Inter (variable) | installed at `/usr/share/fonts/inter/InterVariable.ttf`, convert to woff2 |
 | Code | MesloLGS Nerd Font Mono | installed at `~/.local/share/fonts/Meslo/MesloLGSNerdFontMono-*.ttf`, convert to woff2 |
 

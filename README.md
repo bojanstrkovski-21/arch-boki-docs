@@ -89,7 +89,7 @@ Fonts are self-hosted `.woff2` files in `public/fonts/`. `site.config.ts` lists 
 |---|---|
 | body | Inter (variable) |
 | code | MesloLGS Nerd Font Mono |
-| hero title / h1 on the home page | Architects Daughter |
+| every page title (h1), including the hero | Architects Daughter (`--h1-font` overrides it for doc pages) |
 
 ### Add a font
 

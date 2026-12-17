@@ -5,7 +5,7 @@
 :root {
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-heading: var(--font-body);
-  --font-display: "Architects Daughter", cursive;
+  --font-display: "Architects Daughter", var(--font-body);
   --font-code: "MesloLGS Nerd Font Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --radius: 6px;
