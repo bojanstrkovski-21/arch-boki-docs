@@ -1,0 +1,111 @@
+/*
+ * Each region reads its own token and falls back to the global one, so overriding
+ * a single region never touches the others. Pattern: var(--region-x, var(--global-x)).
+ * Tokens used here (all optional): --header-*, --sidebar-*, --content-*, --heading-*,
+ * --link-*, --code-*, --hero-*, --footer-*, --search-*.
+ */
+body {
+  background: var(--content-bg, var(--color-bg));
+  color: var(--content-text, var(--color-text));
+  font-family: var(--content-font, var(--font-body));
+}
+
+.skip-link {
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  border: 2px solid var(--color-accent);
+}
+
+.site-header {
+  background: var(--header-bg, var(--color-bg-dim));
+  color: var(--header-text, var(--color-text));
+  border-bottom: 1px solid var(--header-border, var(--color-border));
+  font-family: var(--header-font, var(--font-body));
+}
+.site-header__title { color: inherit; }
+.icon-button {
+  color: inherit;
+  border-radius: var(--radius);
+}
+.icon-button:hover:not(:disabled), .icon-button[aria-expanded="true"] { background: var(--color-bg-alt); }
+.icon-button:disabled { color: var(--color-muted); }
+
+.search__dialog {
+  background: var(--search-bg, var(--color-bg-dim)); /* bg-alt would put arcadia links at 4.3:1 */
+  color: var(--search-text, var(--color-text));
+}
+.search__input { background: var(--color-bg); color: var(--color-text); }
+.search__close, .search__status, .search__excerpt { color: var(--color-muted); background: transparent; }
+.search__results a { color: inherit; }
+.search__results a:hover, .search__results a:focus-visible { background: var(--search-hover-bg, var(--color-bg)); }
+.search__title { color: var(--link-color, var(--color-accent)); }
+.search__excerpt mark { background: transparent; color: var(--color-text); font-weight: 700; border-bottom: 2px solid var(--color-accent); }
+
+.sidebar {
+  background: var(--sidebar-bg, var(--color-bg-dim));
+  color: var(--sidebar-text, var(--color-text));
+  border-right: 1px solid var(--sidebar-border, var(--color-border));
+  font-family: var(--sidebar-font, var(--font-body));
+}
+.sidebar__part,
+.sidebar__crumb-sep { color: var(--sidebar-muted, var(--color-muted)); }
+.sidebar__separator { border-color: var(--sidebar-border, var(--color-border)); }
+.sidebar a {
+  color: inherit;
+  border-radius: var(--radius);
+}
+.sidebar__toggle:hover { background: var(--sidebar-item-hover-bg, var(--color-bg-alt)); border-radius: var(--radius); }
+.sidebar-backdrop { background: rgb(0 0 0 / 0.5); }
+.sidebar a:hover { background: var(--sidebar-item-hover-bg, var(--color-bg-alt)); }
+.sidebar a[aria-current="page"] {
+  background: var(--sidebar-item-active-bg, var(--color-bg-active));
+  color: var(--sidebar-item-active-text, var(--color-text));
+  box-shadow: inset 3px 0 0 var(--color-accent);
+  font-weight: 600;
+}
+
+.doc-main { color: var(--content-text, var(--color-text)); }
+.breadcrumbs, .pager__label { color: var(--color-muted); }
+.breadcrumbs a, .pager a { color: var(--link-color, var(--color-accent)); }
+.breadcrumbs a:hover, .pager a:hover { color: var(--link-hover-color, var(--color-text)); }
+.pager a { border: 1px solid var(--color-border); border-radius: var(--radius); }
+.pager a:hover { background: var(--color-bg-alt); }
+
+.site-footer {
+  background: var(--footer-bg, var(--color-bg-dim));
+  color: var(--footer-text, var(--color-muted));
+  border-top: 1px solid var(--color-border);
+  font-family: var(--footer-font, var(--font-body));
+}
+.site-footer a { color: var(--link-color, var(--color-accent)); }
+
+.settings__panel {
+  background: var(--settings-bg, var(--color-bg-alt));
+  color: var(--settings-text, var(--color-text));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
+}
+.settings__panel legend { color: var(--color-muted); }
+.settings__panel input { accent-color: var(--color-accent); }
+
+/* hero: every value is a --hero-* token with a global fallback */
+.hero {
+  background: var(--hero-bg, var(--color-bg-dim));
+  color: var(--hero-text, var(--color-text));
+  border-bottom: 1px solid var(--color-border);
+}
+.hero__title { font-family: var(--hero-font, var(--font-display)); color: var(--hero-text, var(--color-text)); }
+.hero__action { border-radius: var(--radius); }
+.hero__action--primary { background: var(--hero-accent, var(--color-accent)); color: var(--hero-accent-text, var(--color-bg)); }
+.hero__action--secondary { color: var(--hero-text, var(--color-text)); border-color: var(--hero-accent, var(--color-accent)); }
+.hero__action:hover { filter: brightness(1.12); }
+.home-body { color: var(--content-text, var(--color-text)); }
+
+.toc__title { color: var(--color-muted); }
+.toc a { color: var(--color-muted); }
+.toc a:hover { color: var(--link-hover-color, var(--color-text)); }
+.toc a[aria-current="true"] { color: var(--color-text); border-left-color: var(--color-accent); font-weight: 600; }
+
+.toc--inline { background: var(--color-bg-dim); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.toc--inline summary { color: var(--color-text); }

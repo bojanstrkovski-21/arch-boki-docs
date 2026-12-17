@@ -1,0 +1,37 @@
+---
+import type { SummaryNode } from '../lib/summary';
+import { pathToSlug } from '../lib/nav';
+import { url } from '../lib/url';
+import SidebarItem from './SidebarItem.astro';
+
+interface Props {
+  node: SummaryNode;
+  current: string;
+  open: Set<string>;
+}
+const { node, current, open } = Astro.props;
+---
+
+{node.kind === 'part' && <li class="sidebar__part">{node.title}</li>}
+{node.kind === 'separator' && <li><hr class="sidebar__separator" /></li>}
+{node.kind === 'page' && node.path && (
+  <li
+    class:list={[{ 'is-ancestor': open.has(node.path) && node.path !== current }]}
+    data-path={node.children.length > 0 ? node.path : undefined}
+    data-open={node.children.length > 0 ? String(open.has(node.path)) : undefined}
+  >
+    <div class="sidebar__row">
+      <a href={url(pathToSlug(node.path))} aria-current={node.path === current ? 'page' : undefined}>{node.title}</a>
+      {node.children.length > 0 && (
+        <button class="sidebar__toggle" type="button" aria-expanded={open.has(node.path)} aria-controls={`sub-${node.path}`} aria-label={`Toggle ${node.title}`}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      )}
+    </div>
+    {node.children.length > 0 && (
+      <ul id={`sub-${node.path}`}>
+        {node.children.map((child) => <SidebarItem node={child} current={current} open={open} />)}
+      </ul>
+    )}
+  </li>
+)}

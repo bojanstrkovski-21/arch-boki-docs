@@ -1,0 +1,48 @@
+---
+import type { SummaryNode } from '../lib/summary';
+import type { PageNode } from '../lib/nav';
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PrevNext from '../components/PrevNext.astro';
+import PageToc from '../components/PageToc.astro';
+import Footer from '../components/Footer.astro';
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  tree: SummaryNode[];
+  current: string;
+  crumbs: PageNode[];
+  prev: PageNode | null;
+  next: PageNode | null;
+  headings?: MarkdownHeading[];
+  /** Frontmatter `toc`: false hides the table of contents; otherwise it shows when there are 2 or more h2/h3. */
+  toc?: boolean;
+}
+const { title, description, tree, current, crumbs, prev, next, headings = [], toc = true } = Astro.props;
+const showToc = toc && headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 2;
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <div class="page">
+    <Sidebar tree={tree} current={current} />
+    <div class:list={['doc-area', { 'doc-area--toc': showToc }]}>
+      <main class="doc-main" id="content" tabindex="-1">
+        <Breadcrumbs crumbs={crumbs} />
+        <article class="prose" data-pagefind-body>
+          <h1>{title}</h1>
+          {showToc && <PageToc headings={headings} variant="inline" />}
+          <slot />
+        </article>
+        <PrevNext prev={prev} next={next} />
+      </main>
+      {showToc && <PageToc headings={headings} variant="rail" />}
+    </div>
+  </div>
+  <Footer />
+  <script>import '../scripts/copy';</script>
+</BaseLayout>

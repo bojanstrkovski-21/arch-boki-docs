@@ -1,0 +1,45 @@
+/*
+ * archboki (dark, dimmed). Palette from archboki-dark in chadboki-qswm
+ * (~/.config/chadboki-qswm/themes/archboki-dark.h), softened for low glare:
+ * text, muted, orange, pink, yellow and red are dimmed only as far as WCAG AA (4.5:1) allows.
+ */
+[data-theme="archboki"] {
+  /* raw palette */
+  --palette-bg: #1d283a;
+  --palette-bg-dim: #141c2a;
+  --palette-bg-alt: #28334a;
+  --palette-border: #32446a;
+  --palette-text: #afca8c;
+  --palette-muted: #909fb4;
+  --palette-accent: #6daea8;
+  --palette-red: #fa526f;
+  --palette-green: #09b2ad;
+  --palette-orange: #d67d64;
+
+  /* semantic tokens */
+  --color-bg: var(--palette-bg);
+  --color-bg-dim: var(--palette-bg-dim);
+  --color-bg-alt: var(--palette-bg-alt);
+  --color-bg-active: var(--palette-bg-alt);
+  --color-text: var(--palette-text);
+  --color-muted: var(--palette-muted);
+  --color-accent: var(--palette-accent);
+  --color-border: var(--palette-border);
+  --color-danger: var(--palette-red);
+  --color-note: var(--palette-green);
+  --color-warning: var(--palette-orange);
+
+  /* code highlighting (Shiki css-variables theme), all >= 4.5:1 on --color-bg-alt */
+  --astro-code-foreground: var(--color-text);
+  --astro-code-token-keyword: var(--palette-accent);
+  --astro-code-token-string: #5fc9b4;
+  --astro-code-token-string-expression: #d7b94a;
+  --astro-code-token-function: #cc9fe9;
+  --astro-code-token-constant: #e0876c;
+  --astro-code-token-parameter: var(--color-text);
+  --astro-code-token-comment: var(--color-muted);
+  --astro-code-token-punctuation: var(--color-muted);
+  --astro-code-token-link: var(--palette-accent);
+
+  color-scheme: dark;
+}

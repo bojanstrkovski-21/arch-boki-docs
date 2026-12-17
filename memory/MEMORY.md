@@ -1,0 +1,3 @@
+- [project-arch-boki-docs](project_arch_boki_docs.md) — Astro mdBook-style docs site; themes, fonts, status
+- [reference-chris-titus-titstack](reference_chris_titus_titstack.md) — titstack AI workflow, his mdBook use
+- [context-80-percent-compact](feedback_context_80_percent_compact.md) — HARD RULE: at ~80% context alarm user, write memory, then /compact

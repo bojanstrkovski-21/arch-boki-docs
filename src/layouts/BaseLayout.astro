@@ -1,0 +1,38 @@
+---
+import { siteConfig } from '../../site.config';
+import { url } from '../lib/url';
+import { fontFaceCss, fontChoiceCss } from '../lib/fonts';
+import { initScript } from '../lib/themes';
+import '../styles/tokens.css';
+import '../themes/archboki.css';
+import '../themes/arcadia.css';
+import '../styles/layout.css';
+import '../styles/regions.css';
+import '../styles/prose.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const defaultMode = siteConfig.themes.find((t) => t.id === siteConfig.defaultTheme)?.mode ?? 'dark';
+const fontCss = fontFaceCss(siteConfig.fonts, url) + '\n' + fontChoiceCss(siteConfig.fontChoices);
+---
+
+<html lang="en" data-theme={siteConfig.defaultTheme} data-mode={defaultMode} data-font={siteConfig.defaultFont}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <script is:inline set:html={initScript()} />
+    <style is:inline set:html={fontCss} />
+    {siteConfig.preloadFonts.map((f) => <link rel="preload" as="font" type="font/woff2" href={url(f)} crossorigin />)}
+    {description && <meta name="description" content={description} />}
+    <title>{title} · {siteConfig.title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <slot />
+  </body>
+</html>

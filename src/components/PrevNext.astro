@@ -1,0 +1,15 @@
+---
+import type { PageNode } from '../lib/nav';
+import { pathToSlug } from '../lib/nav';
+import { url } from '../lib/url';
+
+interface Props { prev: PageNode | null; next: PageNode | null }
+const { prev, next } = Astro.props;
+---
+
+{(prev || next) && (
+  <nav class="pager" aria-label="Previous and next page">
+    {prev && <a rel="prev" href={url(pathToSlug(prev.path))}><span class="pager__label">← Previous</span>{prev.title}</a>}
+    {next && <a rel="next" href={url(pathToSlug(next.path))}><span class="pager__label">Next →</span>{next.title}</a>}
+  </nav>
+)}

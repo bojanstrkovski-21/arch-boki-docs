@@ -1,0 +1,47 @@
+/*
+ * arcadia (light, low glare). Colours taken from Ef-Arcadia by Protesilaos Stavrou,
+ * part of ef-themes 2.3.0 (https://github.com/protesilaos/ef-themes, GPL-3.0-or-later).
+ * Only colour values are used; no code was copied. Muted text is darkened from the
+ * original #646170 so it stays above WCAG AA on the dim backgrounds.
+ */
+[data-theme="arcadia"] {
+  /* raw palette */
+  --palette-bg: #d6e4d3;
+  --palette-bg-dim: #ced7c8;
+  --palette-bg-alt: #c5c9c8;
+  --palette-bg-active: #b0b7aa;
+  --palette-border: #959a9f;
+  --palette-text: #40314e;
+  --palette-muted: #55525f;
+  --palette-magenta: #922e7f;
+  --palette-red: #882000;
+  --palette-green: #206020;
+  --palette-yellow: #6b4500;
+
+  /* semantic tokens */
+  --color-bg: var(--palette-bg);
+  --color-bg-dim: var(--palette-bg-dim);
+  --color-bg-alt: var(--palette-bg-alt);
+  --color-bg-active: var(--palette-bg-active);
+  --color-text: var(--palette-text);
+  --color-muted: var(--palette-muted);
+  --color-accent: var(--palette-magenta);
+  --color-border: var(--palette-border);
+  --color-danger: var(--palette-red);
+  --color-note: var(--palette-green);
+  --color-warning: var(--palette-yellow);
+
+  /* code highlighting (Shiki css-variables theme), mapped from Ef-Arcadia's syntax roles, darkened where needed to reach 4.5:1 on --color-bg-alt */
+  --astro-code-foreground: var(--color-text);
+  --astro-code-token-keyword: #0f5273;
+  --astro-code-token-string: #2a5090;
+  --astro-code-token-string-expression: #335a00;
+  --astro-code-token-function: #842a73;
+  --astro-code-token-constant: #503094;
+  --astro-code-token-parameter: #006e50;
+  --astro-code-token-comment: #72366f;
+  --astro-code-token-punctuation: var(--color-muted);
+  --astro-code-token-link: var(--palette-magenta);
+
+  color-scheme: light;
+}

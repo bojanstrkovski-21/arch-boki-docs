@@ -1,0 +1,14 @@
+/*
+ * Global non-colour tokens. Colours live in src/themes/<id>.css, scoped to [data-theme].
+ * Font faces are generated from site.config.ts (src/lib/fonts.ts); :root[data-font] rules override --font-body.
+ */
+:root {
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-body);
+  --font-display: "Architects Daughter", cursive;
+  --font-code: "MesloLGS Nerd Font Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --radius: 6px;
+  --spacing-unit: 0.25rem;
+  --header-height: 3.25rem;
+}

@@ -1,0 +1,31 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  /** "rail" is the sticky right column (wide screens); "inline" is a collapsible box above the text (narrow screens). */
+  variant: 'rail' | 'inline';
+}
+const { headings, variant } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const labelId = `toc-title-${variant}`;
+---
+
+{variant === 'rail' ? (
+  <nav class="toc toc--rail" aria-labelledby={labelId}>
+    <p class="toc__title" id={labelId}>On this page</p>
+    <ul>
+      {items.map((h) => <li class={`toc__item toc__item--${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+    </ul>
+  </nav>
+) : (
+  <nav class="toc toc--inline" aria-label="On this page" data-pagefind-ignore>
+    <details>
+      <summary>On this page</summary>
+      <ul>
+        {items.map((h) => <li class={`toc__item toc__item--${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ul>
+    </details>
+  </nav>
+)}
+<script>import '../scripts/toc';</script>

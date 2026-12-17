@@ -1,0 +1,33 @@
+---
+import { url } from '../lib/url';
+
+interface Action {
+  text: string;
+  link: string;
+  variant: 'primary' | 'secondary';
+}
+interface Props {
+  title: string;
+  tagline?: string;
+  actions?: Action[];
+  image?: { src: string; alt: string };
+}
+const { title, tagline, actions = [], image } = Astro.props;
+const href = (link: string) => (/^[a-z][a-z0-9+.-]*:/i.test(link) ? link : url(link));
+---
+
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__text">
+      <h1 class="hero__title">{title}</h1>
+      {tagline && <p class="hero__tagline">{tagline}</p>}
+      {actions.length > 0 && (
+        <p class="hero__actions">
+          {actions.map((a) => <a class={`hero__action hero__action--${a.variant}`} href={href(a.link)}>{a.text}</a>)}
+        </p>
+      )}
+      <slot />
+    </div>
+    {image && <img class="hero__image" src={href(image.src)} alt={image.alt} />}
+  </div>
+</section>

@@ -1,0 +1,97 @@
+.prose { font-size: 1.0625rem; overflow-wrap: break-word; }
+.prose > :first-child { margin-top: 0; }
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-family: var(--heading-font, var(--font-heading));
+  color: var(--heading-color, var(--color-text));
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+}
+.prose h1 { font-size: var(--h1-size, 2.1rem); margin-top: 0; }
+.prose h2 { font-size: var(--h2-size, 1.55rem); padding-bottom: 0.25rem; border-bottom: 1px solid var(--color-border); }
+.prose h3 { font-size: var(--h3-size, 1.25rem); }
+.prose h4 { font-size: var(--h4-size, 1.05rem); }
+.prose p, .prose ul, .prose ol, .prose pre, .prose blockquote, .prose table { margin: 0 0 1rem; }
+.prose ul, .prose ol { padding-left: 1.5rem; }
+
+.prose a { color: var(--link-color, var(--color-accent)); text-underline-offset: 0.15em; }
+.prose a:hover { color: var(--link-hover-color, var(--color-text)); }
+
+.prose code {
+  font-family: var(--code-font, var(--font-code));
+  font-size: 0.875em;
+  background: var(--code-bg, var(--color-bg-alt));
+  color: var(--code-text, inherit);
+  padding: 0.1em 0.35em;
+  border-radius: calc(var(--radius) - 2px);
+}
+.prose pre {
+  --astro-code-background: var(--code-bg, var(--color-bg-alt)); /* read by Shiki's inline style */
+  background: var(--astro-code-background);
+  border: 1px solid var(--code-border, var(--color-border));
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+}
+.prose .code-block { margin: 0 0 1rem; }
+.prose .code-block pre { margin: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+.code-title {
+  padding: 0.3rem 1rem; font-family: var(--code-font, var(--font-code)); font-size: 0.8rem;
+  color: var(--color-muted); background: var(--color-bg-dim);
+  border: 1px solid var(--code-border, var(--color-border)); border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.prose pre .line.highlighted {
+  display: inline-block; width: calc(100% + 2rem); margin: 0 -1rem; padding: 0 1rem;
+  background: var(--code-highlight-bg, color-mix(in srgb, var(--color-bg) 70%, var(--astro-code-background)));
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+.prose pre code { background: none; padding: 0; font-size: 0.875rem; }
+.prose pre { position: relative; }
+.copy-button {
+  position: absolute; top: 0.4rem; right: 0.4rem;
+  padding: 0.2rem 0.55rem; font: inherit; font-size: 0.75rem; cursor: pointer;
+  color: var(--color-text); background: var(--color-bg-dim);
+  border: 1px solid var(--color-border); border-radius: calc(var(--radius) - 2px);
+}
+.copy-button:hover { background: var(--color-bg-active); }
+
+/* heading permalinks */
+.prose .anchor::before { content: "#"; }
+.prose .anchor { margin-left: 0.4em; text-decoration: none; opacity: 0; color: var(--color-muted); }
+.prose :is(h2, h3, h4):hover .anchor, .prose .anchor:focus-visible { opacity: 1; }
+@media (hover: none) { .prose .anchor { opacity: 0.6; } }
+
+/* callouts: the title text carries the meaning, the colour only reinforces it */
+.callout {
+  --callout: var(--color-accent);
+  margin: 0 0 1rem; padding: 0.5rem 1rem;
+  background: var(--color-bg-dim); border-left: 3px solid var(--callout);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.callout--note { --callout: var(--color-note); }
+.callout--warning { --callout: var(--color-warning); }
+.callout--danger { --callout: var(--color-danger); }
+.callout__title { margin: 0 0 0.25rem !important; font-weight: 700; color: var(--callout); }
+.callout > :last-child { margin-bottom: 0; }
+
+.prose blockquote {
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg-dim); /* bg-alt would put arcadia links at 4.3:1; bg-dim keeps them above 4.5:1 */
+  padding: 0.5rem 1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--color-border); margin: 2rem 0; }
+.prose table { border-collapse: collapse; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--color-border); padding: 0.4rem 0.75rem; text-align: left; }
+.prose th { background: var(--color-bg-alt); }
+.prose img { max-width: 100%; height: auto; }
+.prose figure { margin: 0 0 1rem; }
+.prose figcaption { margin-top: 0.4rem; font-size: 0.875rem; color: var(--color-muted); text-align: center; }
+.prose a.external::after { content: "\2197"; margin-left: 0.15em; font-size: 0.8em; text-decoration: none; display: inline-block; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media print {
+  .prose a.external::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+}

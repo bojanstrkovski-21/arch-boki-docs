@@ -1,0 +1,14 @@
+---
+name: project-arch-boki-docs
+description: arch-boki-docs - Astro mdBook-style docs site; locked themes, fonts, header layout, status as of 2026-12-17
+metadata:
+  type: project
+---
+
+ArchBoki Docs: static Astro docs site that feels like mdBook, owner-controlled colours and fonts per region. Repo `bojanstrkovski-21/arch-boki-docs`, GitHub Pages, base `/arch-boki-docs/`, npm, MIT, plain Markdown (no MDX). Docs of record in the project root: `AGENTS.md`, `SPEC.md` (overrides `PLAN.md`), `ROADMAP.md`, `TASKS.md`. `PLAN.md` is never edited.
+
+Locked 2026-12-17: light theme `arcadia` = Ef-Arcadia (Protesilaos, ef-themes 2.3.0, GPL-3.0+, credit it); dark theme `archboki` = `~/.config/chadboki-qswm/themes/archboki-dark.h` dimmed; dark is the default. Fonts: Architects Daughter for hero/h1, Inter body, MesloLGS Nerd Font Mono code, no Copse. Header right side: search icon, GitHub icon, settings dropdown (theme, mode, font).
+
+**Why:** owner gets headaches from bright screens, so low glare is the first requirement. Dimming had to stop where WCAG AA text contrast (4.5:1) would fail: dark red only to `#fa526f`, muted greys adjusted.
+
+**How to apply:** follow `ROADMAP.md` phase by phase. Phases 0 (scaffold), 1 (content and nav), 2 (layout and styles), 3 (themes, fonts, settings dropdown) 4 (sidebar: collapsible branches, scroll restore, mobile drawer, desktop collapse; one header button does both) and 5 (hero and home: landing page has no sidebar by default, `sidebar:` frontmatter or `homeSidebar` config turns it on) and 6 (page features: TOC with scroll-spy, copy button, css-variables Shiki, callouts, heading anchors, external links, image captions via figures plugin) done 2026-12-17: Astro 7.5.2, 8 Vitest tests, 9 sample pages, broken SUMMARY link fails build. Astro 7 renders Markdown with Sätteri (mdast/hast plugins in src/plugins/, not remark/rehype); clear node_modules/.astro after changing a plugin. Phase 7 (Pagefind search: custom dialog UI on Pagefind JS API, postbuild, / and Ctrl+K) done too. Phase 8 (code block title/highlight, 404, sitemap endpoint, print, axe pass, deploy.yml, LICENSE) done too: all phases built; remaining is the owner pushing and enabling Pages (Source: GitHub Actions). Fonts are subset woff2 in public/fonts/. Theme and mode are one list (archboki dark, arcadia light, System). Playwright tests were run from a scratchpad install, not the project. Keep deps at latest compatible (owner wants no version-mismatch warnings on GitHub); TypeScript stays 6.x while @astrojs/check needs it, CI must use Node 22/24 LTS. Owner has not asked for `git init` yet; do not run git. `npm audit` shows 4 moderate build-time issues (astro > svgo > css-what), not fixable without a breaking change. See [[reference-chris-titus-titstack]], [[context-80-percent-compact]].
