@@ -54,7 +54,7 @@ export const siteConfig = {
   /** Body-font options shown in the settings dropdown. */
   fontChoices: [
     { id: 'inter', label: 'Inter', stack: '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif' },
-    { id: 'system', label: 'System sans', stack: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
+    { id: 'meslo', label: 'MesloLGS Nerd Font Mono', stack: '"MesloLGS Nerd Font Mono", ui-monospace, monospace' },
   ] satisfies FontChoice[],
   defaultFont: 'inter',
 

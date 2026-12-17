@@ -6,7 +6,7 @@
 
 ## Up next
 
-- Optional: font choices beyond Inter and System sans, drag-to-resize sidebar, `.md`-path link rewriting in body text, a real screen-reader pass.
+- Optional: more font choices (now Inter and MesloLGS Nerd Font Mono), drag-to-resize sidebar, `.md`-path link rewriting in body text, a real screen-reader pass.
 
 ## Completed
 

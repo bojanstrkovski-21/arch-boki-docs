@@ -84,7 +84,7 @@ Copse is not used. mdBook's own fonts (Open Sans, Source Code Pro) are not used.
 
 1. Search icon: opens the same modal as `/` and `Ctrl+K`.
 2. GitHub icon: links to the docs repo.
-3. Settings dropdown: theme (archboki dark, arcadia light, or System, which follows the OS), and body font (Inter or System sans). Each theme has a fixed mode, so there is no separate mode control. Choices persist in `localStorage` (`abd-theme`, `abd-font`) and apply before first paint. The control is hidden when JS is off.
+3. Settings dropdown: theme (archboki dark, arcadia light, or System, which follows the OS), and body font (Inter or MesloLGS Nerd Font Mono). Each theme has a fixed mode, so there is no separate mode control. Choices persist in `localStorage` (`abd-theme`, `abd-font`) and apply before first paint. The control is hidden when JS is off.
 
 ## Required behaviour
 
